@@ -14,6 +14,7 @@ A rebuild of the quote desk as a mobile-first app. Prices, GST, numbering and PD
 - Data moved to IndexedDB. Work saved by v2.1 (and v1 quotes) is imported on first run; the old data is left in place.
 - Settings: "Restore starting values" now also keeps the owner PIN and margin; loading pasted settings keeps this device's document counters.
 - Every input, choice and breakdown line has a ? with an explanation, including the PDF options and company fields.
+- Builds and runs on Node 24 (Vercel's default; Node 20 builds ended on 1 Oct 2026). vite-plugin-pwa 2.0.0 and Lighthouse CI 0.17.0.
 - Tests: 62 unit tests, 150 end-to-end tests on four phone and desktop profiles, Lighthouse CI.
 
 ## 2.1.0

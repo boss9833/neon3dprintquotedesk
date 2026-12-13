@@ -8,7 +8,7 @@ There is no server or database. Everything people type stays in their own browse
 
 ## Run, test, build
 
-Needs Node 20 (see `.nvmrc`).
+Needs **Node 24** (`engines: 24.x` in `package.json`, `.nvmrc`). With nvm: `nvm use`. npm 11 runs only the install scripts listed under `allowScripts` in `package.json` (esbuild yes, core-js no).
 
 ```
 npm ci
@@ -25,7 +25,7 @@ npm run lhci         # Lighthouse CI, mobile (needs a build and Google Chrome)
 ## Deploy on Vercel
 
 1. On vercel.com: **Add New → Project → Import** this repository.
-2. Keep the defaults (Framework preset: Vite, build command `npm run build`, output directory `dist`). Press **Deploy**.
+2. Keep the defaults (Framework preset: Vite, build command `npm run build`, output directory `dist`). Vercel picks Node 24 from `engines` in `package.json`; if the project settings show a Node.js version, set it to 24.x. Press **Deploy**.
 3. Optional: **Settings → Domains → add `print.neonvisuals.in`**, then add the CNAME record Vercel shows at your domain registrar.
 
 Every push to `main` redeploys. `vercel.json` sets the security headers (strict CSP, no framing, no search indexing), long caching for `/assets` and `/fonts`, `no-cache` for `/` and `/sw.js`, and sends every path to `index.html` so links like `/settings` work. When a new version is deployed, open apps show "Update available, tap to reload".

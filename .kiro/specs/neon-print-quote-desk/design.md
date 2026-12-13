@@ -1,7 +1,7 @@
 # Design: Neon Print quote desk v3
 
 ## Stack
-Vite 5, React 18, TypeScript strict, plain CSS (one `tokens.css`, `base.css`, `app.css` and a CSS module per component), React context + `useReducer`, idb-keyval, jsPDF 2.5.1 and qrcode-generator 1.4.4 (lazy), vite-plugin-pwa (generateSW, autoUpdate), workbox-window, Vitest, Playwright, ESLint + Prettier. Node 20, exact versions, Vercel.
+Vite 5, React 18, TypeScript strict, plain CSS (one `tokens.css`, `base.css`, `app.css` and a CSS module per component), React context + `useReducer`, idb-keyval, jsPDF 2.5.1 and qrcode-generator 1.4.4 (lazy), vite-plugin-pwa (generateSW, autoUpdate), workbox-window, Vitest, Playwright, ESLint + Prettier. Node 24, exact versions, Vercel.
 
 ## Layers
 

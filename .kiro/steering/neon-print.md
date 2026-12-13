@@ -13,7 +13,7 @@ inclusion: always
 - Plain CSS: `src/styles/tokens.css` + CSS modules. Use the tokens; don't hard-code new colours.
 - State: React context + `useReducer` (`src/state/store.tsx`). Storage: idb-keyval → localStorage → memory; never let storage errors reach the user.
 - PDFs: jsPDF 2.5.1 + qrcode-generator 1.4.4, loaded only via `import('../pdf')`. Keep them out of the first load (initial JS ≤ 120 KB gzip).
-- Exact dependency versions, no `^`. Node 20. Commit `package-lock.json`.
+- Exact dependency versions, no `^`. Node 24 (`engines` 24.x, `.nvmrc`, CI). Commit `package-lock.json`.
 - Nothing may load from another origin at runtime. Fonts are self-hosted.
 
 ## Business rules that must not drift
