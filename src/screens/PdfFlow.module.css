@@ -1,0 +1,99 @@
+.stack {
+  display: grid;
+  gap: var(--s5);
+  padding-top: var(--s2);
+}
+
+.two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s3);
+}
+
+@media (max-width: 359px) {
+  .two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.warns {
+  margin: 0;
+  padding: var(--s3) var(--s4) var(--s3) var(--s8);
+  border-radius: var(--r-control);
+  background: var(--warn-bg);
+  color: var(--ink);
+  font-size: var(--t-15);
+  display: grid;
+  gap: 6px;
+  border-left: 3px solid var(--warn);
+}
+
+.toggles {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: 4px;
+  font-size: var(--t-17);
+  font-weight: 700;
+}
+
+.dateField {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.dateLabel {
+  font-size: var(--t-15);
+  font-weight: 600;
+}
+
+.date {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-control);
+  background: var(--field);
+  color: var(--ink);
+  font-size: var(--t-17);
+  font-variant-numeric: tabular-nums;
+}
+
+.date:focus-visible {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: var(--focus);
+}
+
+.grow {
+  flex: 1;
+}
+
+.grow2 {
+  flex: 2;
+}
+
+.readyText {
+  color: var(--soft);
+  margin-bottom: var(--s4);
+}
+
+.readyActions {
+  display: grid;
+  gap: var(--s3);
+  padding-bottom: var(--s3);
+}
+
+.dateRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+}

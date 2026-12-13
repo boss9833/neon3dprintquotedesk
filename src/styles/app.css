@@ -1,0 +1,56 @@
+/* App-level layout: room for the fixed chrome, and the rail on wide screens. */
+html {
+  --chrome-b: var(--tabbar-h);
+}
+
+html[data-bar='price'] {
+  --chrome-b: calc(var(--tabbar-h) + var(--pricebar-h));
+}
+
+@media (min-width: 960px) {
+  html[data-bar='price'] {
+    --chrome-b: var(--tabbar-h);
+  }
+}
+
+@media (min-width: 1024px) {
+  html,
+  html[data-bar='price'] {
+    --chrome-b: 0px;
+  }
+}
+
+.main {
+  display: block;
+  min-height: calc(100dvh - var(--topbar-h) - 3px);
+  padding-bottom: calc(var(--chrome-b) + var(--safe-b) + var(--s6));
+  outline: none;
+}
+
+@media (min-width: 1024px) {
+  .main {
+    padding-left: 96px;
+  }
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  z-index: 100;
+  padding: 12px 16px;
+  border-radius: var(--r-control);
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+.loading {
+  padding: var(--s10) var(--s4);
+  text-align: center;
+  color: var(--soft);
+}

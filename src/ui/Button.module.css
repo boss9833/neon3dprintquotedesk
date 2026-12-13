@@ -1,0 +1,101 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  min-width: 44px;
+  padding: 0 18px;
+  border: 1.5px solid transparent;
+  border-radius: var(--r-control);
+  font-size: var(--t-15);
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  transition:
+    background 120ms,
+    border-color 120ms,
+    color 120ms;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.block {
+  display: flex;
+  width: 100%;
+}
+
+.small {
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: var(--t-15);
+}
+
+.primary {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--on-navy);
+}
+
+.primary:hover {
+  background: var(--navy-3);
+}
+
+.secondary {
+  background: var(--card);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.secondary:hover {
+  border-color: var(--ink);
+}
+
+.quiet {
+  background: transparent;
+  color: var(--ink);
+  border-color: transparent;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+}
+
+.quiet:hover {
+  text-decoration-color: currentColor;
+}
+
+.danger {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--bad);
+}
+
+.onNavy {
+  background: transparent;
+  border-color: rgba(196, 163, 90, 0.7);
+  color: var(--on-navy);
+}
+
+@media (prefers-color-scheme: dark) {
+  .primary {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #1a1a2e;
+  }
+  .primary:hover {
+    background: #e0c27c;
+  }
+}

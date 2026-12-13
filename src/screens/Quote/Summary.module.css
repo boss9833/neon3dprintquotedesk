@@ -1,0 +1,285 @@
+.sum {
+  display: grid;
+  gap: var(--s4);
+  min-width: 0;
+}
+
+.hero {
+  padding: var(--s5) var(--s5) var(--s4);
+  border-radius: var(--r-card);
+  background: var(--navy);
+  color: var(--on-navy);
+  border-top: 3px solid var(--gold);
+}
+
+.lbl {
+  font-size: var(--t-15);
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.big {
+  margin: 6px 0 4px;
+  font-size: var(--t-44);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--gold);
+}
+
+.subl {
+  font-size: var(--t-15);
+  color: var(--on-navy-soft);
+  overflow-wrap: anywhere;
+}
+
+.tl {
+  margin: var(--s4) 0 0;
+  padding-top: var(--s3);
+  border-top: 1px solid var(--navy-3);
+  display: grid;
+  gap: 4px;
+  font-size: var(--t-15);
+}
+
+.tl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+.tl dt {
+  color: var(--on-navy-soft);
+}
+
+.tl dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.tl .gt {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1.5px solid rgba(250, 250, 247, 0.85);
+  font-size: var(--t-20);
+  font-weight: 800;
+}
+
+.tl .gt dt {
+  color: var(--on-navy);
+}
+
+.tl .gt dd {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--s4);
+  padding: 7px 12px 7px 10px;
+  border-radius: var(--r-pill);
+  background: var(--navy-2);
+  font-size: var(--t-15);
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.chip i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.good i {
+  background: #5fbf8f;
+}
+
+.warn i {
+  background: #e3a73c;
+}
+
+.bad i {
+  background: #ff6b75;
+}
+
+.bad {
+  box-shadow: inset 0 0 0 1.5px #ff6b75;
+}
+
+.warn {
+  box-shadow: inset 0 0 0 1.5px #e3a73c;
+}
+
+.owner {
+  margin-top: var(--s4);
+  padding-top: var(--s3);
+  border-top: 1px dashed var(--navy-3);
+  display: grid;
+  gap: 6px;
+  font-size: var(--t-15);
+  color: var(--on-navy-soft);
+}
+
+.owner b {
+  color: #fff;
+}
+
+.meter {
+  position: relative;
+  height: 12px;
+  margin: 4px 0 8px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #a3242f 0 var(--a), #c98a1d var(--a) var(--b), #2f6b4f var(--b));
+}
+
+.meter i {
+  position: absolute;
+  top: -5px;
+  width: 4px;
+  height: 22px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: #fafaf7;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s2);
+  margin: 0;
+}
+
+.facts > div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: var(--s3);
+  border-radius: var(--r-control);
+  background: var(--panel);
+  min-width: 0;
+}
+
+.facts dd {
+  margin: 0;
+  font-size: var(--t-20);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.facts dt {
+  font-size: var(--t-13);
+  color: var(--soft);
+}
+
+@media (max-width: 419px) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.bd {
+  padding: var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--card);
+}
+
+.bdTitle {
+  font-size: var(--t-17);
+  margin-bottom: var(--s2);
+}
+
+.bd ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bd li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s3);
+  min-height: 44px;
+  font-size: var(--t-15);
+  border-bottom: 1px solid var(--line);
+}
+
+.bdName {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--gold);
+}
+
+.bdVal {
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.neg .bdVal {
+  color: var(--bad);
+}
+
+.bdSum {
+  border-bottom: 0 !important;
+  border-top: 1.5px solid var(--ink);
+  font-weight: 800;
+}
+
+.acts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s2);
+}
+
+.acts .wide {
+  grid-column: 1 / -1;
+  min-height: 52px;
+  font-size: var(--t-17);
+}
+
+@media (max-width: 359px) {
+  .acts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bd li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .bar {
+    display: none;
+  }
+  .big {
+    font-size: var(--t-32);
+  }
+}
+
+.acts > button {
+  white-space: normal;
+  padding: 6px 12px;
+  text-align: center;
+}
+.acts > button > span {
+  white-space: normal;
+}

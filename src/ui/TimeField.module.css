@@ -1,0 +1,101 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+}
+
+.label {
+  font-size: var(--t-15);
+  font-weight: 600;
+}
+
+.wheels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr);
+  align-items: center;
+  padding: 4px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-card);
+  background: var(--field);
+}
+
+.wheels:focus-within {
+  border-color: var(--gold);
+  box-shadow: var(--focus);
+}
+
+.wheel {
+  display: grid;
+  grid-template-rows: 44px 56px 44px;
+  touch-action: none;
+  user-select: none;
+}
+
+.ghost {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--soft);
+  font-size: var(--t-17);
+  font-variant-numeric: tabular-nums;
+}
+
+.ghost:active {
+  background: var(--panel);
+}
+
+.ghost:disabled {
+  cursor: default;
+}
+
+.band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--r-control);
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.input {
+  width: 100%;
+  height: 100%;
+  padding: 0 40px 0 12px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: center;
+  font-size: var(--t-32);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+.unit {
+  position: absolute;
+  right: 12px;
+  font-size: var(--t-15);
+  color: var(--soft);
+  pointer-events: none;
+}
+
+.colon {
+  text-align: center;
+  font-size: var(--t-24);
+  font-weight: 700;
+  color: var(--soft);
+}

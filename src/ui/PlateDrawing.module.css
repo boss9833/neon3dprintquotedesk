@@ -1,0 +1,47 @@
+.fig {
+  margin: 0;
+  padding: var(--s4);
+  border-radius: var(--r-card);
+  background: var(--panel);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.cap {
+  margin-top: var(--s3);
+  font-size: var(--t-13);
+  color: var(--soft);
+  text-align: center;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: var(--s2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip,
+.part {
+  padding: 3px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: var(--card);
+  color: var(--ink);
+  font-size: var(--t-13);
+  font-variant-numeric: tabular-nums;
+}
+
+.part {
+  border-style: dashed;
+  background: transparent;
+}

@@ -1,0 +1,101 @@
+/* Neon Print design tokens. One source for colour, type, space and shape. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* brand */
+  --navy: #1a1a2e;
+  --navy-2: #23233b;
+  --navy-3: #2e2e4a;
+  --gold: #c4a35a;
+  --gold-ink: #9c7a2e;
+  --maroon: #7c2d36;
+  --on-navy: #fafaf7;
+  --on-navy-soft: #c9c7d6;
+
+  /* surfaces (light) */
+  --page: #fafaf7;
+  --panel: #f3ecdd;
+  --card: #ffffff;
+  --line: #e3ddcf;
+  --line-strong: #cfc7b4;
+  --ink: #1a1a2e;
+  --soft: #62627a;
+  --field: #ffffff;
+
+  /* status */
+  --good: #2f6b4f;
+  --warn: #c98a1d;
+  --bad: #a3242f;
+  --good-bg: #e6f0ea;
+  --warn-bg: #f7ecd6;
+  --bad-bg: #f6e1e2;
+  --warn-ink: #7a5200;
+
+  /* type scale */
+  --t-13: 13px;
+  --t-15: 15px;
+  --t-17: 17px;
+  --t-20: 20px;
+  --t-24: 24px;
+  --t-32: 32px;
+  --t-44: 44px;
+
+  /* space: 4-pt grid */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --s10: 40px;
+  --s12: 48px;
+
+  /* shape */
+  --r-control: 10px;
+  --r-card: 14px;
+  --r-pill: 999px;
+
+  /* chrome */
+  --topbar-h: 56px;
+  --tabbar-h: 60px;
+  --pricebar-h: 64px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+
+  --focus: 0 0 0 3px var(--gold);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #11111d;
+    --panel: #1b1b2e;
+    --card: #171728;
+    --line: #2d2d47;
+    --line-strong: #3d3d5e;
+    --ink: #f1eee6;
+    --soft: #a7a6b8;
+    --field: #141424;
+    --gold: #d4b46a;
+    --gold-ink: #d4b46a;
+    --maroon: #e6939c;
+    --good: #8fd1ae;
+    --warn: #f0b45c;
+    --bad: #ff8f97;
+    --good-bg: #17302a;
+    --warn-bg: #33270f;
+    --bad-bg: #3a1a20;
+    --warn-ink: #f0c47c;
+  }
+}

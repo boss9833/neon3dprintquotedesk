@@ -1,0 +1,10 @@
+legacy/
+dist/
+dev-dist/
+node_modules/
+coverage/
+test-results/
+playwright-report/
+.lighthouseci/
+package-lock.json
+public/

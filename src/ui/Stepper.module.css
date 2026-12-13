@@ -1,0 +1,66 @@
+.wrap {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 56px;
+  align-items: stretch;
+  min-height: 56px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-control);
+  background: var(--field);
+  overflow: hidden;
+}
+
+.wrap:focus-within {
+  border-color: var(--gold);
+  box-shadow: var(--focus);
+}
+
+.btn {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: var(--panel);
+  color: var(--ink);
+  min-height: 56px;
+}
+
+.btn:active {
+  background: var(--line);
+}
+
+.btn:disabled {
+  color: var(--soft);
+  opacity: 0.55;
+}
+
+.mid {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.input {
+  width: 100%;
+  height: 100%;
+  min-height: 52px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: center;
+  font-size: var(--t-24);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+.unit {
+  position: absolute;
+  right: 10px;
+  font-size: var(--t-13);
+  color: var(--soft);
+  pointer-events: none;
+}

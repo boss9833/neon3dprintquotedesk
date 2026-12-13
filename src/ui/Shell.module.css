@@ -1,0 +1,242 @@
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  height: calc(var(--topbar-h) + 3px + var(--safe-t));
+  padding: var(--safe-t) max(var(--s4), var(--safe-r)) 0 max(var(--s4), var(--safe-l));
+  background: var(--navy);
+  border-bottom: 3px solid var(--gold);
+  color: var(--on-navy);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+  border-radius: var(--r-control);
+}
+
+.mark {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.names {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.product {
+  font-size: var(--t-17);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.parent {
+  font-size: var(--t-13);
+  font-weight: 500;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.right {
+  margin-left: auto;
+  display: flex;
+  gap: var(--s2);
+}
+
+/* bottom tab bar on phones */
+.tabs {
+  position: fixed;
+  z-index: 30;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  height: calc(var(--tabbar-h) + var(--safe-b));
+  padding: 0 var(--safe-r) var(--safe-b) var(--safe-l);
+  background: var(--navy);
+  border-top: 1px solid var(--navy-3);
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 44px;
+  color: var(--on-navy-soft);
+  text-decoration: none;
+  font-size: var(--t-13);
+  font-weight: 600;
+  border-radius: var(--r-control);
+}
+
+.tab:focus-visible {
+  outline-offset: -4px;
+}
+
+.tabOn {
+  color: var(--gold);
+}
+
+.tabOn svg {
+  stroke-width: 2.1;
+}
+
+.tabLabel {
+  white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+  .tabs {
+    position: fixed;
+    top: calc(var(--topbar-h) + 3px + var(--safe-t));
+    right: auto;
+    width: 96px;
+    height: auto;
+    grid-template-columns: 1fr;
+    grid-auto-rows: 76px;
+    align-content: start;
+    gap: 4px;
+    padding: var(--s3) var(--s2);
+    border-top: 0;
+    border-right: 1px solid var(--navy-3);
+  }
+  .tab {
+    gap: 6px;
+  }
+  .tabOn {
+    background: var(--navy-2);
+  }
+}
+
+/* sticky price bar (Quote tab, phones and tablets) */
+.priceBar {
+  position: fixed;
+  z-index: 25;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--tabbar-h) + var(--safe-b));
+  display: flex;
+  align-items: stretch;
+  gap: var(--s2);
+  height: var(--pricebar-h);
+  padding: 8px max(var(--s3), var(--safe-r)) 8px max(var(--s3), var(--safe-l));
+  background: var(--navy);
+  border-top: 3px solid var(--gold);
+  color: var(--on-navy);
+}
+
+.priceMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: 0 4px 0 6px;
+  border: 0;
+  border-radius: var(--r-control);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  touch-action: pan-x;
+}
+
+.pieceWrap {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.piece {
+  font-size: var(--t-32);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.per {
+  font-size: var(--t-13);
+  color: var(--on-navy-soft);
+  white-space: nowrap;
+}
+
+.totalWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: auto;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.totalLabel {
+  font-size: var(--t-13);
+  color: var(--on-navy-soft);
+  white-space: nowrap;
+}
+
+.total {
+  font-size: var(--t-17);
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.chev {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  color: var(--gold);
+}
+
+.pill {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-block: auto;
+  padding: 0 12px;
+  border: 1.5px solid var(--gold);
+  border-radius: var(--r-pill);
+  background: var(--navy-2);
+  color: var(--on-navy);
+  font-size: var(--t-13);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 359px) {
+  .piece {
+    font-size: var(--t-24);
+  }
+  .per {
+    display: none;
+  }
+  .chev {
+    display: none;
+  }
+}
+
+@media (min-width: 960px) {
+  .priceBar {
+    display: none;
+  }
+}

@@ -1,0 +1,21 @@
+# Changelog
+
+## 3.0.0 (2026-12-12)
+
+A rebuild of the quote desk as a mobile-first app. Prices, GST, numbering and PDFs give the same results as v2.1.
+
+- New phone layout: five steps (Customer, Item and slicer, Filament, Labour and extras, Price) with a progress bar, a sticky price bar that opens the full summary, and a basket for several items per quote. One long form with the summary beside it on computers.
+- Bottom tabs on phones (Quote, Price list, Saved, Settings), a side rail on computers. Each tab and step has its own address, so Back works and tabs can be bookmarked.
+- Searchable pickers for the GST state and the filament list; big quantity steppers; print time as hour and minute wheels; a live drawing of the build plate.
+- Every "?" opens a bottom sheet on phones and a popover on computers.
+- PDFs: an options sheet with warnings, and Share to WhatsApp or Gmail on phones. Documents save themselves when their PDF is made. Saved list with search, Open, Make PDF again, and Delete with Undo.
+- Works offline and installs to the home screen. Shows "Update available, tap to reload" after a deploy.
+- Dark theme that follows the phone.
+- Data moved to IndexedDB. Work saved by v2.1 (and v1 quotes) is imported on first run; the old data is left in place.
+- Settings: "Restore starting values" now also keeps the owner PIN and margin; loading pasted settings keeps this device's document counters.
+- Every input, choice and breakdown line has a ? with an explanation, including the PDF options and company fields.
+- Tests: 62 unit tests, 150 end-to-end tests on four phone and desktop profiles, Lighthouse CI.
+
+## 2.1.0
+
+Single-file version, now in `legacy/`.
