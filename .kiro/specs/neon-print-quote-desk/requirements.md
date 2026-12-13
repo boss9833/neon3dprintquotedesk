@@ -47,6 +47,10 @@ Neon Print is the 3D printing product line of Neon Visuals ("Neon Print, a produ
 - R7.3 Initial JS ≤ 120 KB gzip; Lighthouse mobile Performance ≥ 95, Accessibility 100, Best Practices 100.
 - R7.4 PWA (vite-plugin-pwa, generateSW, autoUpdate) works offline after the first visit, shows "Update available, tap to reload", installable on Android and iOS. Nothing loads from another origin.
 
+## R9 Sign-in
+- R9.1 Only someone with the team email and password can open the deployed desk. The check runs on the server before any file is served; credentials live in environment variables, the password only as a salted hash; missing configuration fails closed.
+- R9.2 A signed-in device stays signed in for 90 days, keeps working offline, and is sent to the login page when it is online without a valid session. Settings → Sign out locks the device again; saved quotes stay.
+
 ## R8 Quality
 - R8.1 Vitest for engine and PDF helpers, including a 500-job fuzz. Playwright on iPhone 13, Pixel 7, iPhone SE and Desktop 1440 against the production build served with the vercel.json headers, failing on any outside request, console error or page error.
 - R8.2 CI on push and PR: check, build, e2e, Lighthouse CI with thresholds; reports uploaded.

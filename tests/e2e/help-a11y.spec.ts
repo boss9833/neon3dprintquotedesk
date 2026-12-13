@@ -40,6 +40,7 @@ async function checkHelpOn(page: Page, seen: Set<string>, closeWith: 'escape' | 
 
 test.describe('help', () => {
   test('every ? opens a real explanation and closes with Escape, a tap outside or a swipe', async ({ page }) => {
+    test.slow(); // opens every one of the ~90 help texts
     const seen = new Set<string>();
     const routes = isWide(page) ? ['/'] : ['/', '/quote/item', '/quote/filament', '/quote/extras', '/quote/price'];
     for (const [i, r] of routes.entries()) {
@@ -124,6 +125,7 @@ const TABS = [
 
 test.describe('accessibility', () => {
   test('no serious or critical axe violations on any tab, and screenshots', async ({ page }, info) => {
+    test.slow(); // axe on six screens
     const shots = ['iphone-13', 'desktop'].includes(info.project.name);
     if (shots) mkdirSync('test-results/screens', { recursive: true });
     for (const t of TABS) {
@@ -157,6 +159,7 @@ test.describe('accessibility', () => {
 
 test.describe('layout', () => {
   test('no horizontal scroll at any width, light or dark', async ({ page }) => {
+    test.slow(); // 7 widths x 2 themes x 8 screens
     test.skip(!isWide(page), 'runs once, on the desktop project, resizing through every width');
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });

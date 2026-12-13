@@ -16,3 +16,4 @@
 - [x] 14. Compare the sample tax invoice with v2.1 (0 pixels differ at 110 dpi). _R3.1_
 - [x] 15. CI workflow, README, DECISIONS, CHANGELOG, steering file. _R8.2_
 - [x] 16. Commit to `main` and push.
+- [x] 17. Sign-in: server-side gate (proxy.js + auth/core.js), login page, session cookie, app session check, Sign out, env-var credentials, unit and e2e tests, docs. _R9_

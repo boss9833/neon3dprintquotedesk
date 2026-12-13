@@ -361,6 +361,10 @@ export const HELP: Record<string, HelpEntry> = {
     title: 'New PIN',
     text: 'Type a new PIN and press Change PIN. Keep it to yourself.',
   },
+  signout: {
+    title: 'Signing out',
+    text: 'The quote desk then asks for the email and password again, and it no longer opens offline on this device until someone signs in. Saved quotes and settings stay on the device.',
+  },
   qty: {
     title: 'Quantity',
     text: 'How many pieces the customer wants. Larger orders share setup and plate handling across more pieces, so the price per piece drops.',

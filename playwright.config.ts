@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { TEST_AUTH_ENV } from './tests/e2e/auth-env';
 
 const PORT = 4173;
 
@@ -29,7 +30,9 @@ export default defineConfig({
   webServer: {
     command: `node tests/serve-with-vercel-headers.mjs --port ${PORT}`,
     url: `http://127.0.0.1:${PORT}/`,
-    reuseExistingServer: !process.env.CI,
+    // Sign-in is on, with throwaway test credentials, exactly as it runs on Vercel.
+    env: { ...TEST_AUTH_ENV },
+    reuseExistingServer: false,
     timeout: 30_000,
   },
 });

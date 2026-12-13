@@ -7,6 +7,7 @@ import { fy, getCtr, nextNo, setCtr, today } from '../engine/numbering';
 import { machinePerHour } from '../engine/pricing';
 import { exportSettings, importSettings, restoreDefaults } from '../engine/settings';
 import { MATERIALS, type Business, type Config, type DocType } from '../engine/types';
+import { signOut } from '../auth';
 import { useStore } from '../state/store';
 import { Button } from '../ui/Button';
 import { NumberField, SelectField, TextField } from '../ui/Field';
@@ -512,6 +513,15 @@ export function SettingsScreen() {
               </Button>
             </form>
           )}
+        </Section>
+        <Section title="Sign out" sub="This device is signed in" open={wide} testId="sec-account">
+          <div className={s.secHelp}>
+            <span>Sign out on a shared or borrowed phone.</span>
+            <HelpButton k="signout" label="signing out" />
+          </div>
+          <Button icon="lock" onClick={() => void signOut()} data-testid="sign-out">
+            Sign out of this device
+          </Button>
         </Section>
       </div>
       <p className={s.version}>Neon Print quote desk {__APP_VERSION__}. Data stays on this device.</p>

@@ -16,6 +16,11 @@ inclusion: always
 - Exact dependency versions, no `^`. Node 24 (`engines` 24.x, `.nvmrc`, CI). Commit `package-lock.json`.
 - Nothing may load from another origin at runtime. Fonts are self-hosted.
 
+## Sign-in (strict)
+- Every request passes `proxy.js` → `auth/core.js` on Vercel before any file is served. Only the files on the `PUBLIC` list (web font, round mark, favicons, icons, manifest, robots) are open; never add the signature, PDF assets or app files to it.
+- Credentials only in Vercel env vars (`NP_LOGIN_EMAIL`, `NP_LOGIN_PASSWORD_HASH`, `NP_SESSION_SECRET`). Never commit a password, hash or secret; `.env*` is git-ignored. Missing variables must fail closed.
+- The app must keep working offline for a signed-in device, and register the service worker only after the session check.
+
 ## Business rules that must not drift
 - Parse every number with `num`/`pos`; no function returns NaN, Infinity or a negative money value; negatives never lower a price.
 - Golden values: sample ₹42/pc, 4 plates, 13.333 h; r30 ₹55; `nextNo('inv','2026-12-12')` = NV/26-27/0014; `nextNo('inv','2027-04-02')` = NV/27-28/0001; `taxSplit(1000,'27')` = 90 + 90; `taxSplit(1000,'29')` = IGST 180.

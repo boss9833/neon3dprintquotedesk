@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.1.0
+
+- Sign-in: the desk now asks for the team email and password before it opens. Vercel checks it before sending any file, so nobody without the login can see the app, the bank details or the signature. A signed-in phone stays signed in for 90 days and still works offline.
+- Settings → Sign out locks a shared phone again. Saved quotes stay on the device.
+- New `npm run auth:hash` makes the values for the login; they are set in Vercel, never in the code.
+
 ## 3.0.0 (2026-12-12)
 
 A rebuild of the quote desk as a mobile-first app. Prices, GST, numbering and PDFs give the same results as v2.1.

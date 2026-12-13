@@ -4,21 +4,29 @@
  * 12 Dec 2026, 10:00 IST so document numbers are predictable.
  */
 import { readFileSync } from 'node:fs';
-import { test as base, expect, type Download, type Page } from '@playwright/test';
+import { test as base, expect, type APIRequestContext, type Download, type Page } from '@playwright/test';
+import { TEST_EMAIL, TEST_PASSWORD } from './auth-env';
 // @ts-expect-error no types for the internal path
 import pdfParse from 'pdf-parse/lib/pdf-parse.js';
 
 export const NOW = new Date('2026-12-12T10:00:00+05:30');
 
-type Opts = { allowShare: boolean; seed: Record<string, unknown> | null; blockStorage: boolean; fixedClock: boolean };
+type Opts = {
+  allowShare: boolean;
+  seed: Record<string, unknown> | null;
+  blockStorage: boolean;
+  fixedClock: boolean;
+  signedIn: boolean;
+};
 
 export const test = base.extend<Opts & { guard: { errors: string[]; outside: string[] } }>({
   allowShare: [false, { option: true }],
   seed: [null, { option: true }],
   blockStorage: [false, { option: true }],
   fixedClock: [true, { option: true }],
+  signedIn: [true, { option: true }],
   guard: [
-    async ({ page, context, baseURL, allowShare, seed, blockStorage, fixedClock }, use) => {
+    async ({ page, context, baseURL, allowShare, seed, blockStorage, fixedClock, signedIn }, use) => {
       const origin = new URL(baseURL!).origin;
       const errors: string[] = [];
       const outside: string[] = [];
@@ -35,6 +43,8 @@ export const test = base.extend<Opts & { guard: { errors: string[]; outside: str
         void d.dismiss();
       });
       await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin });
+      // Sign in the way the login form does; the cookie lands in this browser context.
+      if (signedIn) await signInWithRequest(context.request, origin);
       if (fixedClock) await page.clock.setFixedTime(NOW);
       if (!allowShare)
         await page.addInitScript(() => {
@@ -72,6 +82,15 @@ export const test = base.extend<Opts & { guard: { errors: string[]; outside: str
 });
 
 export { expect };
+
+export async function signInWithRequest(request: APIRequestContext, origin: string) {
+  const r = await request.post('/__auth/login', {
+    form: { email: TEST_EMAIL, password: TEST_PASSWORD, next: '/' },
+    headers: { origin },
+    maxRedirects: 0,
+  });
+  expect(r.status(), 'test sign-in').toBe(303);
+}
 
 export const isWide = (page: Page) => (page.viewportSize()?.width ?? 0) >= 960;
 

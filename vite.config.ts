@@ -78,7 +78,7 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,woff2,ttf,png,svg,webmanifest,txt}'],
         navigateFallback: '/index.html',
-        navigateFallbackDenylist: [/^\/sw\.js$/, /^\/workbox-/],
+        navigateFallbackDenylist: [/^\/sw\.js$/, /^\/workbox-/, /^\/__auth\//],
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,
@@ -88,7 +88,7 @@ export default defineConfig({
     }),
   ],
   test: {
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'auth/**/*.test.js'],
     environment: 'node',
   },
 });

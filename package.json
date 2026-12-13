@@ -1,7 +1,7 @@
 {
   "name": "neon-print-quote-desk",
   "private": true,
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Neon Print quote and billing desk: fair 3D-print pricing, GST, PDF quotations and invoices. Offline-first PWA.",
   "type": "module",
   "engines": {
@@ -19,9 +19,11 @@
     "check": "npm run typecheck && npm run lint && npm run test",
     "format": "prettier --write .",
     "icons": "node scripts/make-icons.mjs",
+    "auth:hash": "node scripts/auth-hash.mjs",
     "lhci": "lhci autorun"
   },
   "dependencies": {
+    "@vercel/functions": "4.0.0",
     "idb-keyval": "6.2.1",
     "jspdf": "2.5.1",
     "qrcode-generator": "1.4.4",
